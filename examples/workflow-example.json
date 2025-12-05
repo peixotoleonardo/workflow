@@ -1,0 +1,74 @@
+{
+  "id": "example-workflow-1",
+  "name": "Data Processing Pipeline",
+  "description": "Um exemplo simples de pipeline de processamento de dados",
+  "version": 1,
+  "active": true,
+  "nodes": [
+    {
+      "id": "input-node",
+      "type": "input",
+      "config": {
+        "data": {
+          "name": "John Doe",
+          "email": "john@example.com",
+          "age": 30
+        }
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "process-node-1",
+      "type": "passthrough",
+      "config": {},
+      "position": {
+        "x": 200,
+        "y": 0
+      }
+    },
+    {
+      "id": "process-node-2",
+      "type": "passthrough",
+      "config": {},
+      "position": {
+        "x": 400,
+        "y": 0
+      }
+    },
+    {
+      "id": "output-node",
+      "type": "output",
+      "config": {},
+      "position": {
+        "x": 600,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "source": "input-node",
+      "target": "process-node-1",
+      "sourceHandle": "out",
+      "targetHandle": "in"
+    },
+    {
+      "id": "edge-2",
+      "source": "process-node-1",
+      "target": "process-node-2",
+      "sourceHandle": "out",
+      "targetHandle": "in"
+    },
+    {
+      "id": "edge-3",
+      "source": "process-node-2",
+      "target": "output-node",
+      "sourceHandle": "out",
+      "targetHandle": "in"
+    }
+  ]
+}
